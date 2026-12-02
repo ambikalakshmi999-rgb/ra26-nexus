@@ -1,34 +1,11 @@
 # RA26 Nexus
 
-Keep an authorized device inventory and verify configured service reachability.
+RIZ × ALK26’s inventory groups devices by location, shows their upstream device when recorded, and keeps troubleshooting notes alongside ownership. Connectivity observations are grouped by endpoint alias so the latest result and older checks can be read together.
 
-**RIZ × ALK26** · Two minds. One vision.
+![Location inventory and approved endpoint observations with sample data](docs/workflow.png)
 
-![Desktop dashboard using labeled sample data](docs/dashboard.png)
+## Local diagnostics
 
-[Mobile dashboard](docs/mobile.png)
+With Node 24+, copy `.env.example` to `.env` and configure `CHECK_TARGETS` as an alias-to-URL JSON map for infrastructure you administer. Set a temporary 12+ character `APP_PASSWORD`, provision the account with `node --env-file-if-exists=.env server.mjs user workspace-admin admin`, and unset the password. Start with `npm start` and visit http://127.0.0.1:3000.
 
-## Run locally
-
-Requires Node.js 24 or newer. The app uses native HTTP, SQLite and browser JavaScript. It has no npm dependencies.
-
-1. Copy `.env.example` to `.env` and configure any project-specific settings.
-2. Temporarily set the `APP_PASSWORD` environment variable to a unique password of at least 12 characters. Run `node --env-file-if-exists=.env server.mjs user workspace-admin admin`. Remove the password from your shell environment afterward. To provision a reader or standard account, use a different username and the `member` role.
-3. Run `npm start`. Open [http://127.0.0.1:3000](http://127.0.0.1:3000) and sign in.
-4. Select **Load sample data** to populate a labeled sample dashboard. Use **Workspace** in the overview data selector to view live and manually entered records.
-
-## Workflow
-
-Keep an inventory of approved network devices with troubleshooting notes. Check reachability and response times for their configured HTTP(S) services. Diagnostics cover endpoint reachability and logged response outcomes.
-
-Set `CHECK_TARGETS` to a JSON object mapping aliases to approved HTTP(S) health URLs. Use the alias from Health checks to run a manual probe. To record scheduled observations, set `CHECK_INTERVAL_SECONDS` (60–86400) and `MONITOR_ACCOUNT` to an existing administrator username. Checks follow no redirects and record status, response and latency. Configure only endpoints you are authorized to monitor.
-
-## Architecture and deployment
-
-The browser interface calls a same-origin JSON API. The server validates requests and keeps sessions and account-scoped records in a local SQLite database. SQLite uses WAL mode. Back up the database consistently using SQLite's backup facilities or stop the process before copying the database and its companion files.
-
-Deploy each repository separately under a dedicated non-root service account. Attach persistent storage for `DB_PATH`. Use one Node process per database, a reverse proxy with HTTPS and its public HTTPS origin in `APP_ORIGIN`. Set `COOKIE_SECURE=1` and keep the app bound to loopback when the proxy is on the same host. Enforce proxy request limits and use edge rate limits for Internet-facing deployment. Application login throttling is per Node process and socket peer.
-
-Run `npm test` for the included HTTP regression suite. The optional browser smoke test under `docs/` was run using Playwright and Chromium against an isolated local instance.
-
-Designed together. Engineered with purpose.
+Register a device and fill Connected via with its known upstream device. Choose Check approved endpoint and enter a configured alias to get an HTTP response and latency observation. The inventory is maintained manually. It does not discover networks, run port scans or infer physical links. The local HTTP regression suite runs with `npm test`.

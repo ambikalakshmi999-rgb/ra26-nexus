@@ -14,7 +14,8 @@
         "Location": "text",
         "Type": "text",
         "Owner": "text",
-        "Troubleshooting": "note"
+        "Troubleshooting": "note",
+        "Connected via": "optional-note"
       }
     },
     "checks": {
