@@ -1,0 +1,105 @@
+{
+  "slug": "ra26-nexus",
+  "name": "RA26 Nexus",
+  "layout": "nexus",
+  "category": "CONNECTIVITY",
+  "heading": "Network operations",
+  "description": "Keep an authorized device inventory and verify configured service reachability.",
+  "tables": {
+    "devices": {
+      "label": "Authorized devices",
+      "description": "Maintain an inventory and document troubleshooting for approved devices.",
+      "fields": {
+        "Device": "text",
+        "Location": "text",
+        "Type": "text",
+        "Owner": "text",
+        "Troubleshooting": "note"
+      }
+    },
+    "checks": {
+      "label": "Health checks",
+      "description": "Run an administrator-configured endpoint check and inspect the result.",
+      "fields": {
+        "Target": "text",
+        "Status": "text",
+        "Response": "text",
+        "Latency ms": "number",
+        "Time": "text"
+      },
+      "readonly": true
+    }
+  },
+  "samples": {
+    "devices": [
+      [
+        "Campus router",
+        "IT cabinet",
+        "Router",
+        "Network team",
+        "Verify uplink and check status page"
+      ],
+      [
+        "Lab switch",
+        "Lab 2",
+        "Switch",
+        "Lab supervisor",
+        "Check port lights and cable seating"
+      ]
+    ],
+    "checks": [
+      [
+        "Router status",
+        "Healthy",
+        "HTTP 200",
+        17,
+        "Example observation"
+      ],
+      [
+        "Lab gateway",
+        "Unavailable",
+        "Connection refused",
+        9,
+        "Example observation"
+      ]
+    ]
+  },
+  "metrics": [
+    {
+      "label": "Authorized devices",
+      "kind": "devices"
+    },
+    {
+      "label": "Healthy checks",
+      "kind": "checks",
+      "field": "Status",
+      "match": "Healthy"
+    },
+    {
+      "label": "Failed checks",
+      "kind": "checks",
+      "field": "Status",
+      "match": "Unavailable"
+    }
+  ],
+  "report": {
+    "title": "Connectivity by result",
+    "kind": "checks",
+    "group": "Status"
+  },
+  "recent": "devices",
+  "actions": [
+    {
+      "id": "probe",
+      "label": "Check endpoint",
+      "kind": "checks",
+      "fields": {
+        "Target": "text"
+      },
+      "admin": true
+    }
+  ],
+  "identity": "RIZ × ALK26",
+  "tagline": "Two minds. One vision.",
+  "signature": "Designed together. Engineered with purpose."
+}
